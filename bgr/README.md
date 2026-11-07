@@ -7,7 +7,7 @@ Projet Cadence Virtuoso (technologie 180 nm). Référence bandgap en mode couran
 | Alimentation VDD | 1,8 V (balayage DC jusqu'à 5 V) |
 | Tension de sortie Vbgr (simulée) | ≈ 1,20 V (1,2014 V à VDD = 2,53 V) |
 | Plage de température testée | −50 °C à 125 °C |
-| Variation de Vbgr en température | ≈ 30 à 35 mV (≈ 170 ppm/°C, estimation graphique) |
+| Variation de Vbgr en température | à calculer (voir section 2.2) |
 | Marge de phase | 58,10° à 95,54 MHz |
 | Marge de gain | 9,73 dB à 214,9 MHz |
 
@@ -68,11 +68,11 @@ La courbe rouge en pointillés est VDD (net3), la jaune est la sortie.
 
 Balayage de −50 °C à 125 °C. Les trois courbes sont :
 
-- **ctat** (rouge) : tension décroissante, d'environ 0,78 V à −50 °C à environ 0,49 V à 125 °C, soit une pente proche de −1,7 mV/°C ;
-- **ptat** (jaune) : tension croissante, d'environ 0,36 V à environ 0,71 V, soit une pente proche de +2 mV/°C ;
-- **bgr** (bleu) : leur somme, quasi constante, d'environ 1,17 V à −50 °C à environ 1,20 V à 125 °C.
+- **ctat** (rouge) : tension décroissante, d'environ 0,78 V à −50 °C à environ 0,49 V à 125 °C ;
+- **ptat** (jaune) : tension croissante, d'environ 0,36 V à environ 0,71 V ;
+- **bgr** (bleu) : leur somme, quasi constante autour de 1,2 V sur toute la plage.
 
-Les courbes ctat et ptat se croisent vers 60 °C à environ 0,6 V. La variation de Vbgr est d'environ 30 à 35 mV sur 175 °C, ce qui donne un ordre de grandeur de 170 ppm/°C (à recalculer avec la calculatrice : (Vmax − Vmin) / (Vmoyen × ΔT)). La pente globale positive indique une composante PTAT légèrement dominante : ajuster R0 (ou le rapport R0/R1) permet de recentrer la courbe, à tester en simulation.
+Les courbes ctat et ptat se croisent vers 60 °C à environ 0,6 V. Le coefficient de température de Vbgr est à calculer avec la calculatrice de Virtuoso : TC = (Vmax − Vmin) / (Vmoyen × ΔT), avec ΔT = 175 °C, exprimé en ppm/°C.
 
 ### 2.3 Réponse transitoire
 
@@ -114,7 +114,7 @@ La courbe rose est le gain de boucle en dB (axe de gauche), la rouge est sa phas
 | Vbgr (transitoire, 1,14 µs) | 1,2021 V |
 | Dépassement DC avant régulation | 1,2613 V à VDD = 1,421 V |
 | Régulation atteinte à partir de | VDD ≈ 1,6 V |
-| Variation en température (−50 à 125 °C) | ≈ 30 à 35 mV (≈ 170 ppm/°C) |
+| Vbgr en température (−50 à 125 °C) | ≈ 1,2 V (coefficient de température à calculer) |
 | Gain de boucle DC | ≈ 82 dB |
 | Marge de phase | 58,10° à 95,54 MHz |
 | Marge de gain | 9,73 dB à 214,9 MHz |

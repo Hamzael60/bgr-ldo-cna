@@ -9,6 +9,7 @@ Projet Cadence Virtuoso (technologie 180 nm). Le LDO est composé d'un amplifica
 | Sortie Vout (simulée) | ≈ 1,20 V |
 | Charge | 1 mA (DC), balayage 0 à 10 mA, échelon 10 µA vers 100 µA (transitoire) |
 | Transistor de puissance | PMOS, W = 10 µm, L = 180 nm, m = 50 (W total = 500 µm) |
+| Marge de phase | 80,84° à 442,182 kHz |
 
 ---
 
@@ -55,6 +56,8 @@ Le rapport de miroir NM1/NM0 = 1/2 donne un courant de queue égal à la moitié
 
 ![Banc de test transitoire](schematic/schematic_testbensh_trns_ldo.png)
 
+**Banc de stabilité** (cellule test_ac_ldo) : une sonde de courant IPRB0 est insérée dans la boucle de rétroaction pour l'analyse stb (voir 2.5). Elle ne modifie pas le fonctionnement DC.
+
 ---
 
 ## 2. Résultats de simulation
@@ -72,13 +75,11 @@ Balayage de VDD de 0,6 V à 4 V avec une charge de 1 mA.
 
 ### 2.2 Régulation de charge : Vout en fonction du courant
 
-Balayage du courant de charge de 0 à 10 mA avec VDD = 1,8 V. La courbe rouge de la première figure est le courant balayé (axe de droite).
+Balayage du courant de charge de 0 à 10 mA avec VDD = 1,8 V. La courbe rouge est le courant balayé (axe de droite).
 
 ![Balayage du courant de charge](dc/test_idc_ldo.png)
 
-![Balayage du courant de charge avec VDD](dc/test_stb_ldo.png)
-
-Vout reste à ≈ 1,20 V sur toute la plage (marqueur : 1,2027 V à 1,31 mA). Les deux figures montrent le même balayage ; la seconde affiche aussi net4 = VDD = 1,8 V, ce qui confirme que l'alimentation reste constante. De petits décrochages de quelques mV sont visibles (près de 0,1 mA et vers 6 mA). La régulation de charge (ΔVout / ΔIload) est à calculer avec un zoom sur l'axe vertical.
+Vout reste à ≈ 1,20 V sur toute la plage. Un petit décrochage de quelques mV est visible près de 0,1 mA. La régulation de charge (ΔVout / ΔIload) est à calculer avec un zoom sur l'axe vertical.
 
 ### 2.3 Réponse transitoire
 
@@ -97,7 +98,19 @@ Résultat non fourni dans cette version. À ajouter dans le dossier `ac/` (gain 
 
 ### 2.5 Stabilité (STB)
 
-Résultat non fourni dans cette version. À ajouter dans le dossier `stb/` (gain de boucle, marge de phase, marge de gain, fréquence de gain unité) avec le schéma du banc de test correspondant.
+![Analyse de stabilité](stb/test_stb_ldo.png)
+
+L'analyse stb de Spectre utilise la sonde de courant IPRB0 placée dans la boucle de rétroaction, entre le nœud R2/R3 et l'entrée in2 de l'amplificateur. Elle calcule le gain de boucle sans ouvrir la boucle. Le résumé de stabilité (Stability Summary) donne :
+
+| Mesure | Valeur | Fréquence |
+|---|---|---|
+| Marge de phase | 80,84° | 442,182 kHz |
+| Marge de gain | 37,53 dB | 9,62373 MHz |
+
+- La fréquence de la marge de phase (≈ 442 kHz) est la fréquence de gain unité de la boucle, donc sa bande passante.
+- Une marge de phase de 80,8° est nettement supérieure à 60° : la boucle est très stable, avec peu de pic de résonance attendu.
+- La marge de gain de 37,5 dB, mesurée là où la phase atteint −180° (≈ 9,6 MHz), dépasse largement les 10 dB généralement visés.
+- Les conditions de charge de cette simulation (courant et condensateur de sortie) ne sont pas visibles sur la capture : à préciser ici. Pour un LDO la marge de phase dépend de la charge, il est utile de refaire l'analyse à faible courant et à courant maximal.
 
 ---
 
@@ -108,9 +121,10 @@ Résultat non fourni dans cette version. À ajouter dans le dossier `stb/` (gain
 | Vout théorique Vref × (1 + R2/R3) | 1,246 V |
 | Vout simulé (DC, VDD = 2,59 V) | 1,20397 V |
 | Vout simulé (transitoire, 2,757 µs) | 1,20336 V |
-| Vout simulé (charge 1,31 mA) | 1,2027 V |
 | VDD minimal de régulation | ≈ 1,2 V |
 | Plage de charge testée | 0 à 10 mA |
+| Marge de phase | 80,84° à 442,182 kHz |
+| Marge de gain | 37,53 dB à 9,62373 MHz |
 
 ## 4. Organisation des fichiers
 
@@ -119,8 +133,8 @@ ldo/
 ├── README.md
 ├── schematic/   schematic_LDO.png, schematic_amp_nmos_ldo.png,
 │                schcematic_test_dc_ldo.png, schematic_testbensh_trns_ldo.png
-├── dc/          test_dc_ldo.png, test_idc_ldo.png, test_stb_ldo.png
+├── dc/          test_dc_ldo.png, test_idc_ldo.png
 ├── trans/       test_trns_ldo.png
 ├── ac/          à compléter
-└── stb/         à compléter
+└── stb/         test_stb_ldo.png
 ```

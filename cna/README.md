@@ -21,7 +21,7 @@ Projet Cadence Virtuoso (technologie 180 nm). Le CNA est un réseau R-2R de 4 bi
 
 ### 1.1 Schéma du système complet
 
-![Schéma du système](schematic-1/schematic_cna_bgr_ldo.png)
+![Schéma du système](schematic-2/schematic_cna_bgr_ldo.png)
 
 | Bloc | Rôle |
 |---|---|
@@ -33,14 +33,14 @@ Les trois blocs partagent VDD et VSS. La chaîne est : BGR, puis LDO, puis alime
 
 ### 1.2 Réseau R-2R et amplificateur tampon
 
-![Réseau R-2R](schematic-2/schematic_R_2R_ladder.png)
+![Réseau R-2R](schematic-1/schematic_R_2R_ladder.png)
 
 | Composant | Valeur | Rôle |
 |---|---|---|
 | R2, R3, R4, R5 | polyhres, 2 kΩ (W = 600 nm, L = 3,35 µm) | branches 2R reliant chaque bit (b3, b2, b1, b0) à son nœud de l'échelle |
 | R7, R8, R9 | polyhres, 1 kΩ (W = 600 nm, L = 1,645 µm) | résistances R en série entre les nœuds de l'échelle |
 | R6 | polyhres, 2 kΩ (W = 600 nm, L = 3,35 µm) | terminaison 2R reliée à la masse, côté b0 |
-| AMP_P | amplificateur | monté en suiveur (vin1 relié à vout, vin2 sur la sortie de l'échelle) : il isole l'échelle de la charge |
+| AMP_P | amplificateur | monté en suiveur (vin1 relié à vout, vin2 sur la sortie de l'échelle) : il isole l'échelle de la charge (voir [amp-pmos/README.md](../amp-pmos/README.md)) |
 
 Le bit b0 est le poids faible (côté terminaison), b3 le poids fort (côté amplificateur). La sortie de l'échelle vaut :
 
@@ -50,7 +50,7 @@ où VH est le niveau haut des bits (1,6 V) et chaque bit vaut 0 ou 1. Le LSB est
 
 ### 1.3 Banc de test
 
-![Banc de test](schematic-1/schematic_testbensh_cna_ldo_bgr.png)
+![Banc de test](schematic-2/schematic_testbensh_cna_ldo_bgr.png)
 
 V1 = 1,8 V sur VDD. Les bits sont pilotés par quatre sources en impulsion de 0 à 1,6 V (temps de montée 1 ns) : V0 pour b0, V4 pour b1, V5 pour b2 et V6 pour b3. Une capacité C0 = 15 pF est placée sur vout. D'après le chronogramme, les périodes sont de 2, 4, 8 et 16 µs : les bits forment un compteur binaire de 0000 à 1111, avec un nouveau code toutes les 1 µs.
 
@@ -143,8 +143,8 @@ La courbe est le gain en dB de la sortie vers l'alimentation VDD : plus la valeu
 ```
 cna/
 ├── README.md
-├── schematic-1/   schematic_cna_bgr_ldo.png, schematic_testbensh_cna_ldo_bgr.png
-├── schematic-2/   schematic_R_2R_ladder.png
+├── schematic-1/   schematic_R_2R_ladder.png
+├── schematic-2/   schematic_cna_bgr_ldo.png, schematic_testbensh_cna_ldo_bgr.png
 ├── dc/            test_dc_cna_bgr_ldo.png
 ├── temperature/   test_temperature_cna_ldo_bgr.png
 ├── trans/         test_trns_cna_ldo_bgr.png

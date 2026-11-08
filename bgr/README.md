@@ -17,7 +17,7 @@ Projet Cadence Virtuoso (technologie 180 nm). Référence bandgap en mode couran
 
 ### 1.1 Schéma global du BGR
 
-![Schéma du BGR](schematic/schematic_bgr.png)
+![Schéma du BGR](schematic/shcematic_bgr.png)
 
 | Composant | Valeur | Rôle |
 |---|---|---|
@@ -103,7 +103,7 @@ VDD est une impulsion de 0 à 1,8 V de période 4 µs (2 µs à l'état haut, 2 
 
 ### 2.4 Stabilité (STB)
 
-![Résumé de stabilité](stb/test_stb_bgr.png)
+![Résumé de stabilité](ac/test_stb_bgr.png)
 
 L'analyse stb de Spectre utilise une sonde de courant IPRB0 insérée dans la boucle, entre la sortie de l'amplificateur amp_diff et la ligne gate_cum (grilles des miroirs PMOS). Le résumé (Stability Summary) donne :
 
@@ -112,7 +112,7 @@ L'analyse stb de Spectre utilise une sonde de courant IPRB0 insérée dans la bo
 | Marge de phase | 59,59° | 34,1538 MHz |
 | Marge de gain | 25,46 dB | 233,414 MHz |
 
-![Gain de boucle et phase](stb/test_stb_graph_bgr.png)
+![Gain de boucle et phase](ac/test_stb_graph_bgr.png)
 
 La courbe rose est le gain de boucle (axe de gauche), la rouge est sa phase en degrés (axe de droite).
 
@@ -143,10 +143,10 @@ La courbe rose est le gain de boucle (axe de gauche), la rouge est sa phase en d
 ```
 bgr/
 ├── README.md
-├── schematic/     schematic_bgr.png, schematic_pair_diff.png,
+├── schematic/     shcematic_bgr.png, schematic_pair_diff.png,
 │                  schimatic_testbensh_trns_bgr.png
 ├── dc/            test_dc_bgr.png
 ├── temperature/   test_temperature_bgr.png
 ├── trans/         test_trns_bgr.png
-└── stb/           test_stb_bgr.png, test_stb_graph_bgr.png
+└── ac/            test_stb_bgr.png, test_stb_graph_bgr.png (stabilité)
 ```

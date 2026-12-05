@@ -45,7 +45,6 @@ Amplificateur à deux étages de type Miller, avec paire différentielle PMOS et
 
 **Banc AC** (cellule test_ac_amp_pmos) : V0 = 1,8 V ; vin2 est pilotée par V3 (0,9 V en DC, avec une amplitude AC) ; vin1 (vn) est reliée à vout par la résistance R0 = 200 MΩ et à la masse par C0 = 1 µF. Cet ensemble ferme la boucle en DC pour fixer le point de fonctionnement et la laisse ouverte en AC : on mesure donc le gain en boucle ouverte. La charge de sortie C0q est de 100 nF (valeur lue sur le schéma). R0 et C0 du banc ne sont pas ceux de l'amplificateur.
 
-![Banc de test AC](schematic/schematic_ac_amp_pmos.png)
 
 ---
 
@@ -74,7 +73,6 @@ vn est une impulsion entre 0,2 V et 1,0 V, vp une impulsion entre 0 V et 1,2 V e
 
 ### 2.3 Réponse AC en boucle ouverte (charge du banc, 100 nF)
 
-![Réponse AC](ac/test_ac_amp_pmos.png)
 
 La courbe jaune est le gain en dB (axe de gauche), la rouge est la phase en degrés (axe de droite).
 
@@ -91,9 +89,7 @@ Elles sont calculées avec la calculatrice de Virtuoso à partir de la réponse 
 | Marge de phase | phaseMargin(VF(/vout)) | 88,72° |
 | Marge de gain | -gainMargin(VF(/vout)) | 65,85 dB |
 
-![Marge de phase](ac/test_ac_pm_amp_pmos.png)
 
-![Marge de gain](ac/test_ac_gm_amp_pmos.png)
 
 Une marge de phase de 88,7° indique une réponse dominée par un seul pôle, très stable. À noter : la charge de 100 nF du banc AC place probablement le pôle dominant très bas, ce qui favorise cette marge artificiellement ; avec la charge réelle du CNA (CL = 1 pF), l'ampli était en réalité instable (voir §2.5).
 
@@ -103,7 +99,7 @@ Avec la charge réelle du buffer dans le réseau R-2R (CL = 1 pF, au lieu des 10
 
 **Banc AC avec charge réelle** (boucle ouverte, R0 = 100 MΩ et C0 = 1 µF en contre-réaction DC, charge de sortie C0q = 1 pF) :
 
-![Banc de test AC, charge 1 pF](ac/test_ac.png)
+![Banc de test AC, charge 1 pF](schematic/test_ac.png)
 
 **Réponse en gain et en phase :**
 
@@ -126,17 +122,16 @@ Avec Rz = 4 kΩ, l'amplificateur redevient stable sous la charge réelle de 1 pF
 
 Le layout existant (Layout XL) a été modifié pour ajouter Rz (R3, 4 kΩ) en série avec C0, sans refaire le dessin complet, via Connectivity > Update Components and Nets.
 
-![Layout de l'amplificateur avec Rz](layout/hmzp.png)
+![Layout de l'amplificateur avec Rz](layout/layout_amp_pmos.png)
 
 **DRC :** « No DRC errors found. »
 
 ![Résultat DRC](layout/drc_amp_pmos.png)
 
-![Résultat DRC (2e vérification)](layout/drc_r2r.png)
 
 **LVS :** « Schematic and Layout Match » — 0 mismatch (net, device, pin et paramètre).
 
-![Résultat LVS](layout/lvs_r_2r.png)
+![Résultat LVS](layout/lvs_amp_pmos.png)
 
 ---
 
@@ -158,10 +153,9 @@ Le layout existant (Layout XL) a été modifié pour ajouter Rz (R3, 4 kΩ) en s
 amp-pmos/
 ├── README.md
 ├── schematic/   schematic_amp_pmos.png, schematic_testbanshl_dc_amp_pmos.png,
-│                schematic_testbensh_trns_amp_pmos.png, schematic_ac_amp_pmos.png
+│                schematic_testbensh_trns_amp_pmos.png, test_ac.png
 ├── dc/          test_dc_amp_pmos.png
 ├── trans/       test_trns_amp_pmos.png
-├── ac/          test_ac_amp_pmos.png, test_ac_pm_amp_pmos.png, test_ac_gm_amp_pmos.png,
-│                test_ac.png, reslu-ac.png, reult_ac.png
-└── layout/      hmzp.png, drc_amp_pmos.png, drc_r2r.png, lvs_r_2r.png
+├── ac/          reslu-ac.png, reult_ac.png
+└── layout/      layout_amp_pmos.png, drc_amp_pmos.png, lvs_amp_pmos.png
 ```

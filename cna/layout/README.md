@@ -11,7 +11,7 @@ Layout dessiné sous Virtuoso Layout Suite XL (cellule cna_R_2R du projet projet
 
 ## 1. Layout
 
-![Layout de cna_R_2R](layout_R_2R.png)
+![Layout de cna_R_2R](layout_r_2r.png)
 
 Les entrées b0 à b3 sont en haut à gauche, vin1 et vin2 à gauche au centre, vdd en haut, VSS en bas et vout à droite. Le layout comprend :
 
@@ -54,7 +54,7 @@ Les nœuds, les composants, les pins et les paramètres du layout (valeurs des r
 ```
 cna/layout/
 ├── README.md
-├── layout_R_2R.png
+├── layout_r_2r.png
 ├── drc_r_2R.png
 └── lvs_r_2r.png
 ```

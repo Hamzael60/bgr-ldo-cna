@@ -1,6 +1,6 @@
 # Amplificateur à entrée PMOS (amp_pmos)
 
-Amplificateur à deux étages de type Miller, avec paire différentielle PMOS et condensateur de compensation de 912 fF. Son symbole AMP_P est celui utilisé comme tampon dans le réseau R-2R du CNA (voir [cna/README.md](../cna/README.md)). Il est testé en comparateur (DC et transitoire), puis en boucle ouverte (AC).
+Amplificateur à deux étages de type Miller, avec paire différentielle PMOS et condensateur de compensation de 912 fF. Son symbole AMP_P est celui utilisé comme tampon dans le réseau R-2R du CNA (voir [cna/README.md](../cna/README.md)). Il est testé en comparateur (DC et transitoire), puis en boucle ouverte (AC). Une résistance série Rz a ensuite été ajoutée en série avec le condensateur de compensation pour stabiliser l'ampli sous la charge réelle du CNA (CL = 1 pF, voir §2.5).
 
 | Paramètre | Valeur |
 |---|---|
@@ -8,9 +8,8 @@ Amplificateur à deux étages de type Miller, avec paire différentielle PMOS et
 | Entrées | vin1 = vn (inverseuse), vin2 = vp (non inverseuse), d'après les tests DC et transitoire |
 | Niveaux de sortie en comparateur | ≈ 1,8 V (haut) et ≈ 0 V (bas) |
 | Gain DC en boucle ouverte | ≈ 62 dB (lecture graphique) |
-| Fréquence de gain unité | ≈ 80 kHz avec la charge du banc AC (lecture graphique) |
-| Marge de phase | 88,72° |
-| Marge de gain | 65,85 dB |
+| Marge de phase (CL = 1 pF réelle, avec Rz) | 104,8° |
+| Marge de gain (CL = 1 pF réelle, avec Rz) | 41,57 dB |
 
 ---
 
@@ -30,8 +29,9 @@ Amplificateur à deux étages de type Miller, avec paire différentielle PMOS et
 | NM4 | nmos, W = 3 µm, L = 180 nm, m = 2 | 2e étage en source commune, grille reliée à la sortie du 1er étage |
 | PM1 | pmos, W = 3 µm, L = 180 nm, m = 1 | source de courant du 2e étage (miroir de PM0, rapport 1) |
 | C0 | mimcap, 912 fF | condensateur de compensation de Miller entre la sortie du 1er étage et vout |
+| R3 (Rz) | polyhres, 4 kΩ (W = 600 nm, L = 6,645 µm) | résistance ajoutée en série avec C0 pour stabiliser l'ampli sous la charge réelle CL = 1 pF |
 
-**Fonctionnement.** R0 fixe le courant de polarisation I = (VDD − Vsg de PM0) / 20 kΩ. PM4 en recopie le double pour la paire d'entrée, PM1 en recopie une fois pour le 2e étage. Quand vin2 monte, PM6 conduit moins, la sortie du 1er étage descend, NM4 conduit moins et vout monte : vin2 est l'entrée non inverseuse et vin1 l'entrée inverseuse. La paire PMOS permet des tensions d'entrée proches de VSS.
+**Fonctionnement.** R0 fixe le courant de polarisation I = (VDD − Vsg de PM0) / 20 kΩ. PM4 en recopie le double pour la paire d'entrée, PM1 en recopie une fois pour le 2e étage. Quand vin2 monte, PM6 conduit moins, la sortie du 1er étage descend, NM4 conduit moins et vout monte : vin2 est l'entrée non inverseuse et vin1 l'entrée inverseuse. La paire PMOS permet des tensions d'entrée proches de VSS. L'ajout de Rz en série avec C0 (compensation par zéro de transmission, "Rz compensation") repousse le zéro de phase droit et redonne de la marge de phase quand la charge de sortie est faible (CL = 1 pF), cas qui déstabilisait l'ampli avant cet ajout.
 
 ### 1.2 Bancs de test
 
@@ -72,7 +72,7 @@ vn est une impulsion entre 0,2 V et 1,0 V, vp une impulsion entre 0 V et 1,2 V e
 - Des pics apparaissent aux transitions, jusqu'à ≈ 2,0 V au-dessus et ≈ −0,15 V en dessous des niveaux stables (lecture graphique).
 - La commutation est très rapide à l'échelle de 20 µs affichée ; la durée des fronts est à mesurer avec un zoom.
 
-### 2.3 Réponse AC en boucle ouverte
+### 2.3 Réponse AC en boucle ouverte (charge du banc, 100 nF)
 
 ![Réponse AC](ac/test_ac_amp_pmos.png)
 
@@ -82,7 +82,7 @@ La courbe jaune est le gain en dB (axe de gauche), la rouge est la phase en degr
 - Il passe par 0 dB vers 80 kHz.
 - La phase est d'environ −90° au voisinage de cette fréquence, puis atteint ≈ −270° vers 1 GHz.
 
-### 2.4 Marges de phase et de gain
+### 2.4 Marges de phase et de gain (charge du banc, 100 nF)
 
 Elles sont calculées avec la calculatrice de Virtuoso à partir de la réponse VF de vout.
 
@@ -95,22 +95,64 @@ Elles sont calculées avec la calculatrice de Virtuoso à partir de la réponse 
 
 ![Marge de gain](ac/test_ac_gm_amp_pmos.png)
 
-Une marge de phase de 88,7° indique une réponse dominée par un seul pôle, très stable. À noter : la charge de 100 nF du banc AC place probablement le pôle dominant très bas, ce qui favorise cette marge ; avec la charge réelle (100 fF ou celle du CNA), il est utile de refaire la mesure.
+Une marge de phase de 88,7° indique une réponse dominée par un seul pôle, très stable. À noter : la charge de 100 nF du banc AC place probablement le pôle dominant très bas, ce qui favorise cette marge artificiellement ; avec la charge réelle du CNA (CL = 1 pF), l'ampli était en réalité instable (voir §2.5).
+
+### 2.5 Stabilisation avec la charge réelle du CNA (CL = 1 pF) et résistance série Rz
+
+Avec la charge réelle du buffer dans le réseau R-2R (CL = 1 pF, au lieu des 100 nF du banc précédent), l'amplificateur seul n'était pas stable. Une résistance Rz = R3 = 4 kΩ a donc été ajoutée en série avec le condensateur de compensation C0 (voir §1.1) pour compenser le zéro de transmission introduit par la charge faible.
+
+**Banc AC avec charge réelle** (boucle ouverte, R0 = 100 MΩ et C0 = 1 µF en contre-réaction DC, charge de sortie C0q = 1 pF) :
+
+![Banc de test AC, charge 1 pF](ac/test_ac.png)
+
+**Réponse en gain et en phase :**
+
+![Réponse AC, charge 1 pF](ac/reslu-ac.png)
+
+**Marges de phase et de gain** (calculatrice de Virtuoso, charge réelle CL = 1 pF, avec Rz) :
+
+![Calcul des marges, charge 1 pF](ac/reult_ac.png)
+
+| Mesure | Expression | Valeur |
+|---|---|---|
+| Marge de phase | phaseMargin(VF(/vout)) | 104,8° |
+| Marge de gain | -gainMargin(VF(/vout)) | 41,57 dB |
+
+Avec Rz = 4 kΩ, l'amplificateur redevient stable sous la charge réelle de 1 pF, avec une marge de phase de 104,8° et une marge de gain de 41,57 dB : ce sont les valeurs représentatives de l'utilisation réelle dans le CNA (voir [cna/README.md](../cna/README.md)).
 
 ---
 
-## 3. Synthèse
+## 3. Layout
+
+Le layout existant (Layout XL) a été modifié pour ajouter Rz (R3, 4 kΩ) en série avec C0, sans refaire le dessin complet, via Connectivity > Update Components and Nets.
+
+![Layout de l'amplificateur avec Rz](layout/hmzp.png)
+
+**DRC :** « No DRC errors found. »
+
+![Résultat DRC](layout/drc_amp_pmos.png)
+
+![Résultat DRC (2e vérification)](layout/drc_r2r.png)
+
+**LVS :** « Schematic and Layout Match » — 0 mismatch (net, device, pin et paramètre).
+
+![Résultat LVS](layout/lvs_r_2r.png)
+
+---
+
+## 4. Synthèse
 
 | Mesure | Valeur |
 |---|---|
 | Niveau haut de la sortie (comparateur) | ≈ 1,8 V |
 | Niveau bas de la sortie (comparateur) | ≈ 0 V |
 | Gain DC en boucle ouverte | ≈ 62 dB |
-| Fréquence de gain unité | ≈ 80 kHz (charge 100 nF) |
-| Marge de phase | 88,72° |
-| Marge de gain | 65,85 dB |
+| Marge de phase (charge réelle CL = 1 pF, avec Rz = 4 kΩ) | 104,8° |
+| Marge de gain (charge réelle CL = 1 pF, avec Rz = 4 kΩ) | 41,57 dB |
+| DRC | No DRC errors found |
+| LVS | Schematic and Layout Match, 0 mismatch |
 
-## 4. Organisation des fichiers
+## 5. Organisation des fichiers
 
 ```
 amp-pmos/
@@ -119,5 +161,7 @@ amp-pmos/
 │                schematic_testbensh_trns_amp_pmos.png, schematic_ac_amp_pmos.png
 ├── dc/          test_dc_amp_pmos.png
 ├── trans/       test_trns_amp_pmos.png
-└── ac/          test_ac_amp_pmos.png, test_ac_pm_amp_pmos.png, test_ac_gm_amp_pmos.png
+├── ac/          test_ac_amp_pmos.png, test_ac_pm_amp_pmos.png, test_ac_gm_amp_pmos.png,
+│                test_ac.png, reslu-ac.png, reult_ac.png
+└── layout/      hmzp.png, drc_amp_pmos.png, drc_r2r.png, lvs_r_2r.png
 ```
